@@ -430,6 +430,14 @@ function M.setup()
   map("I", function()
     require("uzume.agents.chat").toggle("claude")
   end, "Claude Chat (Project, No Branch)")
+  for key, kind in pairs({ ["0"] = "claude", ["8"] = "codex" }) do
+    local desc = (kind == "claude" and "Claude" or "Codex") .. " Chat (Floating)"
+    vim.keymap.set("n", "<leader>" .. key, function()
+      require("uzume.agents.context").run(function()
+        require("uzume.agents.chat").toggle(kind, true)
+      end, desc)
+    end, { desc = desc })
+  end
   map("a", M.pick, "Agents / Attention")
   map("t", require("uzume.agents.cleanup").open, "Retained Tasks / Cleanup")
   map("T", require("uzume.agents.cleanup").history, "Task Recovery History")

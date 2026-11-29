@@ -36,9 +36,24 @@ local function track(win)
   end
 end
 
-local function open_split()
-  vim.cmd("botright vsplit")
-  api.nvim_win_set_width(0, math.max(60, math.floor(vim.o.columns * 0.4)))
+local function open_view(float)
+  if not float then
+    vim.cmd("botright vsplit")
+    return api.nvim_win_set_width(0, math.max(60, math.floor(vim.o.columns * 0.4)))
+  end
+  -- Same footprint as the Space 9 terminal: tiles keep their full width.
+  local width, height = math.floor(vim.o.columns * 0.85), math.floor((vim.o.lines - 3) * 0.85)
+  local scratch = api.nvim_create_buf(false, true)
+  vim.bo[scratch].bufhidden = "wipe"
+  api.nvim_open_win(scratch, true, {
+    relative = "editor",
+    row = math.floor((vim.o.lines - height - 3) / 2),
+    col = math.floor((vim.o.columns - width - 2) / 2),
+    width = width,
+    height = height,
+    border = "rounded",
+    zindex = 50,
+  })
 end
 
 -- Starts in the current window so the PTY gets the visible pane's size.
@@ -75,41 +90,48 @@ local function start(kind, cwd)
   end
   vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]], { buffer = buf, desc = "Chat: editor controls" })
   vim.keymap.set("n", "q", function()
-    M.toggle(kind)
+    M.toggle(kind, api.nvim_win_get_config(0).relative ~= "")
   end, { buffer = buf, desc = "Chat: hide" })
   return chat
 end
 
-function M.toggle(kind)
+-- float: show the chat in a centered float (Space 0) instead of a right split.
+function M.toggle(kind, float)
   local win = api.nvim_get_current_win()
   local current = api.nvim_get_current_buf()
-  for _, chat in pairs(M.chats) do
-    if chat.buf == current and chat.kind == kind then
-      -- Hiding keeps the conversation running; showing it again resumes.
-      if #api.nvim_tabpage_list_wins(0) > 1 then
-        api.nvim_win_close(win, false)
+  local floating = api.nvim_win_get_config(win).relative ~= ""
+  local cwd, chat
+  for _, item in pairs(M.chats) do
+    if item.buf == current and item.kind == kind then
+      if floating == (float == true) then
+        -- Hiding keeps the conversation running; showing it again resumes.
+        if #api.nvim_tabpage_list_wins(0) > 1 then
+          api.nvim_win_close(win, false)
+        end
+        return
       end
-      return
+      cwd, chat = item.cwd, item -- Switching split <-> float keeps this chat.
     end
   end
-  local cwd = require("uzume.editor.project").root()
+  cwd = cwd or require("uzume.editor.project").root()
   local key = kind .. "\0" .. cwd
-  local chat = M.chats[key]
+  chat = chat or M.chats[key]
   track(win)
   if chat and alive(chat) then
     -- One visible view per chat: move it into this product Window.
     for _, other in ipairs(vim.fn.win_findbuf(chat.buf)) do
-      if api.nvim_win_get_tabpage(other) == api.nvim_get_current_tabpage() then
+      local same = (api.nvim_win_get_config(other).relative ~= "") == (float == true)
+      if same and api.nvim_win_get_tabpage(other) == api.nvim_get_current_tabpage() then
         api.nvim_set_current_win(other)
         return vim.cmd.startinsert()
       end
       pcall(api.nvim_win_close, other, false)
     end
     vim.b[chat.buf].uzume_owner = api.nvim_get_current_tabpage()
-    open_split()
+    open_view(float)
     api.nvim_win_set_buf(0, chat.buf)
   else
-    open_split()
+    open_view(float)
     chat = start(kind, cwd)
     M.chats[key] = chat
     track(win)

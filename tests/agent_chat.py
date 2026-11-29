@@ -49,7 +49,30 @@ try:
     keys(' aI')
     wait(lambda: len(js(CHATS)) == 2)
     assert js('vim.b.uzume_agent_kind') == 'claude'
-    print('PASS: project chat starts without a branch, supplies the current file, toggles without restarting')
+
+    # Space 0 moves the same Claude chat into a float; tiles keep the full width.
+    claude = js('vim.api.nvim_get_current_buf()')
+    keys('<Esc><Esc>'); keys(' 0')
+    wait(lambda: lua('vim.api.nvim_win_get_config(0).relative') == 'editor')
+    assert js('vim.api.nvim_get_current_buf()') == claude and len(js(CHATS)) == 2
+    assert js('#vim.fn.win_findbuf(' + str(claude) + ')') == 1, 'Split view must close'
+    assert js('#vim.tbl_filter(function(w) return vim.api.nvim_win_get_config(w).relative == "" end, vim.api.nvim_tabpage_list_wins(0))') == 1
+    keys('<Esc><Esc>'); keys(' 0')
+    wait(lambda: js('vim.api.nvim_get_current_win()') == source)
+    assert js('#vim.fn.win_findbuf(' + str(claude) + ')') == 0
+    keys(' 0')
+    wait(lambda: js('vim.api.nvim_get_current_buf()') == claude)
+    assert lua('vim.api.nvim_win_get_config(0).relative') == 'editor'
+
+    # Space 8 floats the Codex chat; both float keys are labelled in the leader menu.
+    keys('<Esc><Esc>'); keys(' 0')
+    wait(lambda: js('vim.api.nvim_get_current_win()') == source)
+    keys(' 8')
+    wait(lambda: lua('vim.b.uzume_agent_kind') == 'codex')
+    assert lua('vim.api.nvim_win_get_config(0).relative') == 'editor' and len(js(CHATS)) == 2
+    for key, desc in (('0', 'Claude Chat (Floating)'), ('8', 'Codex Chat (Floating)')):
+        assert lua('vim.fn.maparg(" ' + key + '", "n", false, true).desc') == desc
+    print('PASS: project chat starts without a branch, supplies the current file, toggles without restarting, floats on Space 0 / 8')
 finally:
     if proc.poll() is None:
         try: do('vim.cmd("qa!")')

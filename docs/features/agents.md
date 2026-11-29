@@ -10,6 +10,7 @@ prompt. tmux is not required.
 | Shortcut | Action |
 | --- | --- |
 | Space ai / Space aI | Toggle a Codex / Claude project chat (no branch) |
+| Space 0 / Space 8 | Toggle the Claude / Codex project chat as a centered float |
 | Space ac / Space aC | Codex / Claude with the current file |
 | Space ae / Space aE | Empty Codex / Claude workspace |
 | Space ab / Space aB | Choose an existing starting branch or continue a Codex / Claude task |
@@ -36,6 +37,13 @@ worktree or task is created; the CLI sees the whole checkout as its working
 directory. Press the same key, or **q** after **Esc Esc**, to hide it; the
 conversation keeps running and returns on the next toggle, moving into the
 current product Window if needed. One chat exists per checkout and CLI kind.
+
+**Space 0 / Space 8** toggles the same Claude / Codex chat as a centered float
+(85% of the screen, like the Space 9 terminal), so editor tiles keep their full
+width on small screens. Both appear in the Space leader menu. Pressing the float
+key while the chat is in a split, or Space aI / ai while it floats, moves the one
+conversation between the two views. **q** hides whichever
+view is focused. The float is not a managed pane: Space pf / pm do not apply.
 
 On every submitted prompt the hook supplies the file and line you last focused
 in an editor pane of that checkout, plus whether its buffer has unsaved edits.
