@@ -4,7 +4,7 @@ The editor restores the familiar reading and editing workflow before agent
 sessions return. It is an independent Lua configuration using selected plugins;
 it owns its configuration directly. [ui.lua](../../editor/lua/uzume/editor/ui.lua) selects the Uzume colorscheme and configures
 the dashboard, Snacks, WhichKey, bufferline, lualine, Git signs,
-Flash and paired delimiters. [keymaps.lua](../../editor/lua/uzume/editor/keymaps.lua)
+Flash, paired delimiters and todo comments. [keymaps.lua](../../editor/lua/uzume/editor/keymaps.lua)
 is the complete mapping reference.
 
 ## Appearance and discovery
@@ -138,6 +138,12 @@ when learning them. **Space s?** reveals the current buffer's mappings.
 | Space , / fb | Select an open buffer |
 | Space sR | Resume the last picker |
 | s | Flash jump to a visible target |
+| ]t / [t; Space st / sT | Next/previous todo comment; project todo picker (all / TODO-FIX-FIXME) |
+
+`todo-comments.nvim` highlights `TODO`, `FIX`/`FIXME`, `HACK`, `WARN`, `PERF`,
+`NOTE`, `TEST` and a custom orange `HEADER` keyword in comments, e.g.
+`-- TODO: tighten this`. The picker searches the project with `rg`; the plugin's
+`:TodoQuickFix`-style commands need plenary.nvim, which is not bundled.
 
 [project.lua](../../editor/lua/uzume/editor/project.lua) uses a focused picker's cwd,
 then the file's containing attached LSP root, then `.git` (file or directory),

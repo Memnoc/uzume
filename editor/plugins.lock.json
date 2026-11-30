@@ -48,6 +48,11 @@
       "commit": "03eb1f0062a2cee5314d1ac3939246e4bb21352e"
     },
     {
+      "name": "todo-comments.nvim",
+      "url": "https://github.com/folke/todo-comments.nvim.git",
+      "commit": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668"
+    },
+    {
       "name": "nvim-lspconfig",
       "url": "https://github.com/neovim/nvim-lspconfig.git",
       "commit": "993d048db0d83d8e8ba3f9cb376456321acdcce3",

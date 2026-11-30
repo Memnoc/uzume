@@ -212,4 +212,19 @@ require("gitsigns").setup({
   },
 })
 require("flash").setup()
+require("todo-comments").setup({
+  keywords = { HEADER = { icon = " ", color = "header" } },
+  colors = { header = { "#ff9e64" } },
+})
+for key, jump in pairs({ ["]t"] = "jump_next", ["[t"] = "jump_prev" }) do
+  vim.keymap.set("n", key, function()
+    require("todo-comments")[jump]()
+  end, { desc = (jump == "jump_next" and "Next" or "Previous") .. " Todo Comment" })
+end
+vim.keymap.set("n", "<leader>st", function()
+  Snacks.picker.todo_comments()
+end, { desc = "Todo" })
+vim.keymap.set("n", "<leader>sT", function()
+  Snacks.picker.todo_comments({ keywords = { "TODO", "FIX", "FIXME" } })
+end, { desc = "Todo/Fix/Fixme" })
 require("mini.pairs").setup()

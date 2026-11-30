@@ -28,6 +28,7 @@ appear in their own buffers. Optional plugins and executables can add mappings.
 | Space ca / cr; cs / ss / sS | Code action/rename; document/workspace symbols (LSP) |
 | Ctrl-Space; Ctrl-n/p; Enter / Ctrl-y; Ctrl-e | Request completion; select; accept; dismiss (Insert mode) |
 | Tab / Shift-Tab; Ctrl-b/f | Snippet fields; completion documentation scroll (Insert mode) |
+| ]t / [t; Space st / sT | Next/previous todo comment; todo picker all / TODO-FIX-FIXME |
 | Space cd; [d / ]d; sd / sD | Line diagnostics; previous/next; project/buffer diagnostic picker |
 | Space xq / xl; [q / ]q | Toggle quickfix/location list; previous/next quickfix entry |
 | Space gs / gd / gl / gf; gg | Git status/diff/log/file history; Lazygit when installed |
@@ -97,7 +98,7 @@ omitted their action context, command-only Mason/layout entry points, and unname
 navigator/integration/feedback controls. These are now covered. Existing bindings
 were retained; **Space pN** groups shell directions to avoid a long flat menu.
 
-`tests/shortcut_audit.py` verifies 147 core leader bindings, descriptions,
+`tests/shortcut_audit.py` verifies 149 core leader bindings, descriptions,
 action-prefix collisions, navigator search and guarded layout persistence.
 A temporary startup observer recorded 241 mapping registrations with no
 replacement collisions, rather than relying only on the final keymap table.
