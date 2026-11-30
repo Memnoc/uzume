@@ -75,7 +75,8 @@ function M.setup()
     window = { documentation = cmp.config.window.bordered() },
   })
   vim.lsp.config("*", { capabilities = require("cmp_nvim_lsp").default_capabilities() })
-  local formatters, syntax = {}, {}
+  -- Markdown parsers ship with Neovim, so no pack is needed.
+  local formatters, syntax = {}, { markdown = true }
   if extras.enabled("rust") then
     server("rust_analyzer", "rust-analyzer")
     formatters.rust, syntax.rust = { "rustfmt" }, true

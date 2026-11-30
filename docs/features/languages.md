@@ -47,6 +47,8 @@ applications or install npm dependencies. Project types, configuration and
 framework versions still determine the available completion/diagnostics.
 Native Treesitter parsers cover JS/TS/JSX/TSX, HTML and JSON; CSS/SCSS/LESS retain
 Vim syntax highlighting. TSX and JSX filetype aliases are registered explicitly.
+Markdown always uses Neovim's bundled Treesitter parsers (with inline and fenced
+code injections), independent of any pack.
 
 [languages.lua](../../editor/lua/uzume/editor/languages.lua) is the integration point:
 Neovim's native LSP configuration and activation use pinned nvim-lspconfig
