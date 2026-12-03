@@ -21,6 +21,7 @@ require("uzume.integration").setup()
 if require("uzume.editor.extras").enabled("smear") then
   require("smear_cursor").setup({
     hide_target_hack = true,
+    trailing_stiffness = 0.55, -- plugin default 0.45; higher = shorter trail
     cursor_color = "none",
     smear_terminal_mode = false,
     filetypes_disabled = { "snacks_picker_input", "snacks_picker_list", "snacks_input", "wk", "uzume_navigator" },
