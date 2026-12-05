@@ -17,6 +17,16 @@ Snacks.setup({
     sources = { explorer = { layout = { preset = "sidebar", preview = false } } },
   },
   input = { enabled = true },
+  -- One notice per toggle, updated in place, so rapid presses show the current state.
+  toggle = {
+    notify = function(state, opts)
+      Snacks.notify((state and "Enabled" or "Disabled") .. " **" .. opts.name .. "**", {
+        id = "uzume_toggle_" .. opts.id,
+        title = opts.name,
+        level = state and vim.log.levels.INFO or vim.log.levels.WARN,
+      })
+    end,
+  },
   notifier = {
     enabled = true,
     style = "compact",
@@ -28,6 +38,7 @@ Snacks.setup({
         or notification.title == "Extras"
         or notification.title == "Editor"
         or notification.title == "Task review"
+        or tostring(notification.id):find("^uzume_toggle_") ~= nil
         or notification.level == "warn"
         or notification.level == "error"
     end,

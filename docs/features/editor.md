@@ -117,6 +117,11 @@ These checks pass on Neovim 0.11.0 and the installed 0.12 development build on m
 | Space uM | Toggle mouse support |
 | Space uz / pm | Zen mode / maximize the current window |
 
+Each Space u toggle shows one notice that is updated in place, so pressing a
+toggle repeatedly always shows its current Enabled/Disabled state. The quiet
+notification filter (`editor/lua/uzume/editor/ui.lua`) admits these notices by
+their `uzume_toggle_` id; `tests/keymaps.py` covers rapid Space ud presses.
+
 ## Explorer and finding code
 
 The Snacks explorer is anchored left. Search, buffers and other pickers float.

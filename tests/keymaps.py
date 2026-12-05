@@ -102,6 +102,21 @@ try:
     assert 'changed or is overridden' in lua('vim.inspect(Snacks.notifier.get_history())')
     keys('<Esc>')
     print('PASS: buffer-local RHS with literal < executes; wrong-mode and changed mappings are not replayed')
+    wait(lambda: lua('vim.bo.filetype') != 'snacks_picker_input')
+
+    def notices():
+        return js('(function() local r={} for _,w in ipairs(vim.api.nvim_list_wins()) do '
+                  'local b=vim.api.nvim_win_get_buf(w) if vim.bo[b].filetype=="snacks_notif" then '
+                  'r[#r+1]=table.concat(vim.api.nvim_buf_get_lines(b,0,-1,false)," ") end end return r end)()') or []
+    assert js('vim.diagnostic.is_enabled()')
+    keys(' ud')
+    wait(lambda: not js('vim.diagnostic.is_enabled()'))
+    wait(lambda: any('Disabled' in n and 'Diagnostics' in n for n in notices()))
+    keys(' ud')
+    wait(lambda: js('vim.diagnostic.is_enabled()'))
+    wait(lambda: any('Enabled' in n and 'Diagnostics' in n for n in notices()))
+    assert not any('Disabled' in n for n in notices()), ('Stale toggle notice', notices())
+    print('PASS: rapid Space ud shows the current state, replacing the previous toggle notice')
 
 
 finally:
