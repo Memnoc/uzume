@@ -6,6 +6,8 @@ opt.relativenumber = true
 opt.cursorline = true
 -- Keep terminal input steady instead of Neovim's default blinking block.
 opt.guicursor:append("t:block-blinkon0-TermCursor")
+-- Stop /etc/profile.d/wezterm.sh emitting OSC 1337 (tmux-wrapped) into terminal buffers.
+vim.env.WEZTERM_SHELL_SKIP_ALL = "1"
 opt.signcolumn = "yes"
 opt.laststatus = 3
 opt.showmode = false
