@@ -88,6 +88,7 @@ end
 local colors = {
   mauve = "#c4a7e7",
   orange = "#f6ad75",
+  amber = "#ff9a4d",
   gold = "#e7c58a",
   sage = "#b8cda4",
   rose = "#ebbcba",
@@ -109,6 +110,7 @@ local roles = {
     "Label",
   },
   orange = { "Function" },
+  amber = { "@function.macro" },
   gold = { "String", "Character" },
   sage = { "Type", "Structure", "Tag", "@type", "@type.builtin", "@constructor" },
   rose = {
@@ -153,7 +155,7 @@ local function highlight(group, value, palette)
     color = palette.gold
   elseif group == "@keyword" or group:match("^@keyword%.") then
     color = colors.mauve
-  elseif group == "@function" or group:match("^@function%.") then
+  elseif color == nil and (group == "@function" or group:match("^@function%.")) then
     color = colors.orange
   elseif group == "@string.escape" or group == "@string.regexp" then
     color = colors.orange
@@ -165,6 +167,8 @@ local function highlight(group, value, palette)
 end
 
 highlight_groups.GitSignsNoEOLPreview = { link = "Constant" }
+-- clangd marks every macro; keep call sites the same color as Treesitter's.
+highlight_groups["@lsp.type.macro"] = { link = "@function.macro" }
 
 function M.load()
   local config = require("rose-pine.config")

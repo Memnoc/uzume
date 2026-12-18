@@ -39,6 +39,7 @@ naming it. Normal `nvim` and its configuration are unaffected.
 | Muted decoration | `#8b7c98` | Low-priority borders and gutters |
 | UI accent / keywords / Markdown headings and list markers | `#c4a7e7` | Mauve structure |
 | Functions / methods / string escapes / Markdown links and inline code | `#f6ad75` | Warm orange emphasis |
+| C preprocessor macros (definitions, ALL_CAPS calls, clangd macro tokens) | `#ff9a4d` | Saturated amber, distinct from function calls |
 | Strings / characters | `#e7c58a` | Soft gold literal text |
 | Types / constructors / tags | `#b8cda4` | Sage type information |
 | Numbers / constants / booleans | `#ebbcba` | Rose values |

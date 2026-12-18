@@ -28,10 +28,13 @@ try:
              'DiagnosticError', 'DiagnosticWarn', 'DiagnosticInfo', 'DiagnosticHint',
              'DiagnosticVirtualTextError', 'DiagnosticVirtualTextWarn',
              'DiagnosticVirtualTextInfo', 'DiagnosticVirtualTextHint',
-             'DiffAdd', 'DiffDelete', 'DiffText', 'GitSignsNoEOLPreview']
+             'DiffAdd', 'DiffDelete', 'DiffText', 'GitSignsNoEOLPreview',
+             '@function.macro', '@lsp.type.macro']
     accepted = highlights(names)
     assert accepted['Function']['fg'] == 0xf6ad75
     assert accepted['Keyword']['fg'] == 0xc4a7e7
+    assert accepted['@function.macro']['fg'] == 0xff9a4d
+    assert accepted['@lsp.type.macro']['fg'] == 0xff9a4d
     assert accepted['markdownUrl']['fg'] == 0xf6ad75
     for name in ['Function', 'Keyword', 'String', 'Type', 'Constant', 'Operator']:
         ratios = [contrast(accepted[name]['fg'], accepted[bg]['bg'])
